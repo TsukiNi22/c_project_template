@@ -115,6 +115,7 @@ CleanAll: Clean
 	@rm -f $(shell find . -name "#*#")
 	@rm -f $(shell find . -name "a.out")
 	@rm -f $(TGR_MY_LIB)
+	@rm -f sample
 
 CleanO:
 	@rm -f $(shell find . -name "*.o")

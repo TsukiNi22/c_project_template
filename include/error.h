@@ -14,7 +14,7 @@
     /* DEFINE */
 
     /* error_return_write */
-    #define PUT_ERROR 0
+    #define PUT_ERROR 1
     #define CUSTOM_PUT_ERROR 1
 
     /* error_return */

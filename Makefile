@@ -5,21 +5,23 @@
 ## Sample makfile pour la ta
 ##
 
-TARGET = "a.out"
+TARGET = a.out
+TGR_MY_LIB = libmy.a
 
-CFILE=$(shell find . -name "*.c")
-OFILE=$(CFILE:.c=.o)
-
+LIB_SRCS = $(shell find lib/my -name "*.c")
+CFILE = $(shell find src/ -name "*.c")
 all: $(TARGET)
 
 $(TARGET):
-	@gcc $(CFILE) -I include/ -o $(TARGET)
+	@gcc -c $(LIB_SRCS) -I./include/
+	@ar rc $(TGR_MY_LIB) *.o
+	@gcc $(CFILE) -I ./include/ -L. -lmy -o $(TARGET)
 
 clean:
-	@rm -f $(OFILE)
+	@rm -f $(shell find . -name "*.o")
 
 fclean: clean
 	@rm -f $(TARGET)
-	@rm -f *.gc*
+	@rm -f $(TGR_MY_LIB)
 
 re: fclean $(TARGET)
